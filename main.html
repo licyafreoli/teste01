@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>100 situações ❤️</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 30%, #ff8fab, #c9184a 70%);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 24px;
+    color: rgba(255,255,255,0.7);
+    animation: float 6s linear infinite;
+    user-select: none;
+  }
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+  .card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 40px 30px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    z-index: 2;
+  }
+  h1 { color: #c9184a; font-size: 22px; margin-bottom: 10px; }
+  p { color: #555; margin-bottom: 20px; line-height: 1.5; }
+  .progress-bar {
+    width: 100%;
+    height: 14px;
+    background: #ffd6e0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 20px 0;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff4d6d, #c9184a);
+    border-radius: 10px;
+    transition: width 0.3s linear;
+  }
+  .small { font-size: 13px; color: #999; }
+  button {
+    background: #c9184a;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  button:hover { transform: scale(1.05); background: #ff4d6d; }
+  button.secondary {
+    background: transparent;
+    color: #c9184a;
+    border: 2px solid #c9184a;
+  }
+  .hidden { display: none; }
+  .list-item {
+    text-align: left;
+    margin: 8px 0;
+    font-size: 15px;
+    filter: blur(3px);
+    color: #444;
+    opacity: 0.5;
+    user-select: none;
+  }
+  .list-item.visible {
+    filter: blur(0);
+    opacity: 1;
+    font-weight: bold;
+    color: #c9184a;
+    font-size: 18px;
+  }
+  .list-wrap {
+    max-height: 320px;
+    overflow: hidden;
+    margin-top: 10px;
+    position: relative;
+  }
+  .fade-bottom {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: linear-gradient(transparent, white);
+  }
+  .glitch {
+    animation: shake 0.3s;
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h1 id="title">Preparando 100 situações pra você 💕</h1>
+  <p id="subtitle">Carregando arquivo especial...</p>
+  <div class="progress-bar"><div class="progress-fill" id="fill"></div></div>
+  <p class="small" id="percent">0%</p>
+</div>
+
+<script>
+const heartsContainer = document.body;
+for (let i=0;i<25;i++){
+  const h = document.createElement('div');
+  h.className = 'heart';
+  h.textContent = '❤';
+  h.style.left = Math.random()*100+'vw';
+  h.style.animationDuration = (4+Math.random()*4)+'s';
+  h.style.animationDelay = (Math.random()*5)+'s';
+  h.style.fontSize = (14+Math.random()*20)+'px';
+  heartsContainer.appendChild(h);
+}
+
+const card = document.getElementById('card');
+const fill = document.getElementById('fill');
+const percent = document.getElementById('percent');
+const title = document.getElementById('title');
+const subtitle = document.getElementById('subtitle');
+
+let p = 0;
+const loadInterval = setInterval(()=>{
+  p += Math.random()*8;
+  if (p>=100){ p=100; clearInterval(loadInterval); setTimeout(showConfirm1, 500); }
+  fill.style.width = p+'%';
+  percent.textContent = Math.floor(p)+'%';
+}, 200);
+
+function showConfirm1(){
+  card.innerHTML = `
+    <h1>Arquivo pronto! 🎁</h1>
+    <p>Você quer mesmo ver o que está escrito?</p>
+    <button onclick="confirmStep(1)">Sim, quero ver</button>
+    <br><button class="secondary" onclick="confirmStep(1)" style="margin-top:10px;">Tenho certeza</button>
+  `;
+}
+
+const confirmMsgs = [
+  "Tem certeza mesmo? 👀",
+  "É sério, você quer ver isso agora?",
+  "Última chance de voltar atrás 😳",
+  "Ok, mas eu avisei... quer ver mesmo?"
+];
+let step = 0;
+
+function confirmStep(n){
+  if (step < confirmMsgs.length){
+    card.classList.add('glitch');
+    setTimeout(()=>card.classList.remove('glitch'), 300);
+    card.innerHTML = `
+      <h1>Espera só um pouco 🥺</h1>
+      <p>${confirmMsgs[step]}</p>
+      <button onclick="confirmStep(${n+1})">Sim, continuar</button>
+    `;
+    step++;
+  } else {
+    revealList();
+  }
+}
+
+const items = [
+  "Te beijar mais vezes",
+  "▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓",
+  "░░░░░ ░░░ ░░░░░░░░",
+  "▒▒▒▒▒▒▒ ▒▒▒▒▒▒▒▒▒",
+  "▓▓▓▓ ▓▓▓▓▓▓▓▓▓▓▓▓",
+  "░░░░░░░░ ░░░░░░░",
+  "▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒",
+  "▓▓▓▓▓▓▓ ▓▓▓▓▓▓▓▓",
+  "░░░░░░░░░░░░░░░",
+  "▒▒▒▒▒▒▒▒▒▒▒▒▒▒"
+];
+
+function revealList(){
+  let html = `<h1>As 100 situações 💖</h1><p class="small">Role pra ver tudo</p><div class="list-wrap">`;
+  items.forEach((it,i)=>{
+    html += `<div class="list-item ${i===0?'visible':''}">${i+1}. ${it}</div>`;
+  });
+  html += `<div class="fade-bottom"></div></div>`;
+  card.innerHTML = html;
+}
+</script>
+
+</body>
+</html>
